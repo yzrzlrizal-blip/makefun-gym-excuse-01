@@ -14,10 +14,15 @@ EXCUSE = (
 
 
 def main() -> None:
+    # Gate self-check: /output/entry.txt must be UTF-8 text of 1-200
+    # characters, not only white space, on a single line.
+    text = EXCUSE.strip()
+    assert text and len(text) <= 200, "excuse must be 1-200 characters"
+    assert "\n" not in text, "excuse must be one line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(EXCUSE + "\n")
-    print(EXCUSE)
+        f.write(text + "\n")
+    print(f"{text} ({len(text)} chars)")
 
 
 if __name__ == "__main__":
